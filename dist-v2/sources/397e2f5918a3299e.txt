@@ -1,0 +1,7 @@
+﻿
+[K≡ƒÜÇ Push All - Pushing all components to server...
+
+[K≡ƒÜÇ Auto-deploy to production is ENABLED
+
+
+[K≡ƒôª Compiling project...

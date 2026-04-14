@@ -1,0 +1,18 @@
+agent:
+  agentId: baseAgent_agent_1775734639875_ved674hxv
+  orgId: 32c42755-9d4c-4031-8418-f3adafde0f6a
+skills:
+  - name: chama-operations
+    skillId: 118dd7d4-45a1-4a56-adc3-46079f6b407d
+    version: 1.0.0
+webhooks:
+  - name: mpesa-daraja-callback
+    version: 1.0.1
+    webhookId: 15e20462-cd9e-46ca-8bbd-a9a9c93cf73c
+jobs:
+  - jobId: d36bd364-61a9-4223-8e11-c279b19e2bd6
+    name: monthly-contribution-reminder
+    version: 1.0.0
+backup:
+  lastHash: 3bbb0068c0ace6743514e51d4714896da88e67924b16ba5e3dc073f0c8b7125e
+  lastPushedAt: '2026-04-09T13:21:50.310Z'

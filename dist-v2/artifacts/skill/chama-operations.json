@@ -1,0 +1,22 @@
+{
+  "kind": "skill",
+  "name": "chama-operations",
+  "description": "Full suite of tools to run an autonomous Chama savings group",
+  "sourcePath": "C:/Users/Elitebook/OneDrive/Documents/PROJECTS/chama-agent/chama-agent/src/index.ts",
+  "sourceHash": "33afaea46a982634",
+  "metadata": {
+    "pattern": "class",
+    "context": "This skill provides tools for managing savings group operations like member registration, contribution tracking, loans, statements, and automated M-Pesa payments.",
+    "toolRefs": [
+      "RegisterMemberTool",
+      "RecordContributionTool",
+      "CheckBalanceTool",
+      "LoanRequestTool",
+      "MonthlyStatementTool",
+      "SendRemindersTool",
+      "StkPushTool"
+    ]
+  },
+  "size": 32234,
+  "hash": "6046047751fa0e85"
+}

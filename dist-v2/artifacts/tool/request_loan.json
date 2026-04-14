@@ -1,0 +1,44 @@
+{
+  "kind": "tool",
+  "name": "request_loan",
+  "description": "Calculate loan eligibility and process a loan request for a member. Call when a member asks about a loan or requests to borrow money.",
+  "sourcePath": "C:/Users/Elitebook/OneDrive/Documents/PROJECTS/chama-agent/chama-agent/src/tools/LoanRequestTool.ts",
+  "sourceHash": "0ff09442faabac8b",
+  "schemas": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "phone": {
+          "type": "string",
+          "description": "Member phone number"
+        },
+        "amount": {
+          "type": "number",
+          "description": "Requested loan amount in KES. If omitted, show eligibility only."
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "check",
+            "apply"
+          ],
+          "default": "check",
+          "description": "\"check\" to see eligibility, \"apply\" to request the loan"
+        }
+      },
+      "required": [
+        "phone"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "metadata": {
+    "pattern": "class",
+    "className": "LoanRequestTool",
+    "hasInputSchema": true,
+    "hasCondition": false,
+    "hasExecute": true
+  },
+  "size": 7004,
+  "hash": "c8dced3bb5a63a33"
+}

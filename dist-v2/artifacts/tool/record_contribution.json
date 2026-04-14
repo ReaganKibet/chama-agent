@@ -1,0 +1,36 @@
+{
+  "kind": "tool",
+  "name": "record_contribution",
+  "description": "Parse a forwarded M-Pesa confirmation SMS and credit the member's account.",
+  "sourcePath": "C:/Users/Elitebook/OneDrive/Documents/PROJECTS/chama-agent/chama-agent/src/tools/RecordContributionTool.ts",
+  "sourceHash": "2cd18ff8ae953b17",
+  "schemas": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "mpesa_sms": {
+          "type": "string",
+          "description": "The full M-Pesa confirmation SMS text"
+        },
+        "member_phone": {
+          "type": "string",
+          "description": "Phone number of the member"
+        }
+      },
+      "required": [
+        "mpesa_sms",
+        "member_phone"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "metadata": {
+    "pattern": "class",
+    "className": "RecordContributionTool",
+    "hasInputSchema": true,
+    "hasCondition": false,
+    "hasExecute": true
+  },
+  "size": 11075,
+  "hash": "6b25909126bfe015"
+}

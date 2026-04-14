@@ -1,0 +1,31 @@
+{
+  "kind": "tool",
+  "name": "check_balance",
+  "description": "Check a member's balance, contributions, and loan status.",
+  "sourcePath": "C:/Users/Elitebook/OneDrive/Documents/PROJECTS/chama-agent/chama-agent/src/tools/CheckBalanceTool.ts",
+  "sourceHash": "58b08542501da53a",
+  "schemas": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "phone": {
+          "type": "string",
+          "description": "Member phone number"
+        }
+      },
+      "required": [
+        "phone"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "metadata": {
+    "pattern": "class",
+    "className": "CheckBalanceTool",
+    "hasInputSchema": true,
+    "hasCondition": false,
+    "hasExecute": true
+  },
+  "size": 4239,
+  "hash": "a979ddc76b73ca2a"
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "job",
+  "name": "monthly-contribution-reminder",
+  "description": "Sends monthly reminders on the 20th at 9 AM.",
+  "sourcePath": "C:/Users/Elitebook/OneDrive/Documents/PROJECTS/chama-agent/chama-agent/src/index.ts",
+  "sourceHash": "33afaea46a982634",
+  "metadata": {
+    "pattern": "class",
+    "scheduleType": "cron",
+    "scheduleExpression": "0 9 20 * *",
+    "hasExecute": true,
+    "hasTimeout": false,
+    "hasRetry": false
+  },
+  "size": 31916,
+  "hash": "fb63bb9e0a96409a"
+}

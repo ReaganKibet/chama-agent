@@ -1,0 +1,27 @@
+﻿
+[KΓ£à Authenticated as Reagan Langat
+
+============================================================
+≡ƒÅó Organizations & Agents
+============================================================
+
+≡ƒôü Reagankibetsang Γ¡É
+   ID: 32c42755-9d4c-4031-8418-f3adafde0f6a
+   Type: private
+   Agents:
+     ≡ƒñû ΓÜí Your AI Agent
+        ID: baseAgent_agent_1775731060514_m435m3ld9
+     ≡ƒñû Chama Agent ΓåÉ current
+        ID: baseAgent_agent_1775734639875_ved674hxv
+
+≡ƒôü Tatua
+   ID: dc933356-fd3a-4a67-8b6f-7c376b7ae4e3
+   Type: private
+   Agents:
+     ≡ƒñû Reagan
+        ID: baseAgent_agent_1775731478628_dipfo2ukf
+
+============================================================
+Total: 2 organization(s)
+
+≡ƒÆí Currently configured: baseAgent_agent_1775734639875_ved674hxv

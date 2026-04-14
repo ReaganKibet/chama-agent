@@ -1,0 +1,48 @@
+﻿[
+  {
+    "id": "32c42755-9d4c-4031-8418-f3adafde0f6a",
+    "agents": [
+      {
+        "agentId": "baseAgent_agent_1775731060514_m435m3ld9",
+        "rights": [
+          "admin"
+        ],
+        "id": "baseAgent_agent_1775731060514_m435m3ld9",
+        "name": "ΓÜí Your AI Agent",
+        "baseAgentId": "baseAgent"
+      },
+      {
+        "agentId": "baseAgent_agent_1775734639875_ved674hxv",
+        "rights": [
+          "admin"
+        ],
+        "id": "baseAgent_agent_1775734639875_ved674hxv",
+        "name": "Chama Agent",
+        "baseAgentId": "baseAgent"
+      }
+    ],
+    "registeredName": "Reagankibetsang",
+    "country": "",
+    "type": "private",
+    "spaces": []
+  },
+  {
+    "id": "dc933356-fd3a-4a67-8b6f-7c376b7ae4e3",
+    "agents": [
+      {
+        "agentId": "baseAgent_agent_1775731478628_dipfo2ukf",
+        "rights": [
+          "admin"
+        ],
+        "id": "baseAgent_agent_1775731478628_dipfo2ukf",
+        "name": "Reagan",
+        "baseAgentId": "baseAgent"
+      }
+    ],
+    "registeredName": "Tatua",
+    "country": "",
+    "phoneNumber": "",
+    "type": "private",
+    "spaces": []
+  }
+]

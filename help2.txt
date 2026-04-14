@@ -1,0 +1,85 @@
+﻿
+------------------------------------------------------------------
+  Lua AI CLI v3.8.0 - Build and deploy AI agents with superpowers
+------------------------------------------------------------------
+
+Usage: lua [options] [command]
+
+Lua AI - Build and deploy AI agents with superpowers
+
+Options:
+  -V, --version                                output the version number
+  --ci                                         CI/CD mode: fail loudly on missing required flags instead of prompting
+  -h, --help                                   display help for command
+
+Commands:
+  auth                                         ≡ƒöÉ Authentication management
+  init [options]                               ≡ƒÜÇ Initialize a new Lua skill project
+  compile [options]                            ≡ƒôª Compile skill to deployable format
+  sync [options]                               ≡ƒöä Sync local code with server state
+  test [options] [type]                        ≡ƒº¬ Test skills, webhooks, or jobs interactively
+  push [options] [type]                        Γÿü∩╕Å  Push skill, agent, webhook, job, MCP server, or backup to server
+  deploy [options] [type]                      ≡ƒÜÇ Deploy a version to production
+  chat [options]                               ≡ƒÆ¼ Interactive chat with your agent
+  env [options] [environment]                  ΓÜÖ∩╕Å  Manage environment variables
+  persona [options] [env] [action]             ≡ƒñû Manage agent persona
+  production [action]                          ≡ƒÜÇ View and manage production environment
+  resources [options] [action]                 ≡ƒôÜ Manage agent resources and knowledge base
+  admin                                        ≡ƒöº Open Lua Admin Dashboard in browser
+  evals                                        ≡ƒôè Open Lua Evaluations Dashboard in browser
+  docs                                         ≡ƒôû Open Lua documentation in browser
+  channels [action]                            ≡ƒôí Manage agent communication channels
+  logs [options]                               ≡ƒôè View agent and skill logs
+  skills [options] [actionOrEnv] [action]      ΓÜÖ∩╕Å  Manage and view skills
+  webhooks [options] [action]                  ≡ƒ¬¥ Manage and view webhooks
+  jobs [options] [action]                      ΓÅ░ Manage and view scheduled jobs
+  features [options] [action]                  ≡ƒÄ» Manage agent features (RAG, webSearch, inquiry)
+  preprocessors [options] [action]             ≡ƒôÑ Manage message preprocessors
+  postprocessors [options] [action]            ≡ƒôñ Manage response postprocessors
+  mcp [options] [action] [name]                ≡ƒöî Manage MCP (Model Context Protocol) servers
+  integrations [options] [action] [subaction]  ≡ƒöù Connect third-party integrations via Unified.to
+  completion [shell]                           ≡ƒÄ» Generate shell completion script
+  agents [options]                             ≡ƒæÑ List all organizations and agents you have access to
+  update                                       ≡ƒöä Update lua-cli to the latest version
+  telemetry [action]                           ≡ƒôè Manage usage telemetry
+  marketplace [options] [role] [action]        ≡ƒ¢ì∩╕Å  Browse, install, and manage marketplace skills
+  help [command]                               display help for command
+
+Categories:
+  ≡ƒöÉ Authentication    Manage API keys and authentication
+  ≡ƒÜÇ Project Setup     Initialize and configure projects
+  ≡ƒôª Development       Build and test your skills locally
+  Γÿü∩╕Å Deployment        Push and deploy to production
+  ≡ƒÆ¼ Testing           Chat and test your agent
+  ΓÜÖ∩╕Å Configuration     Manage environment and persona
+  ≡ƒôû Utilities         Quick access to admin and docs
+
+Examples:
+  $ lua auth configure     ≡ƒöæ Set up your API key
+  $ lua init               ≡ƒÜÇ Initialize a new project
+  $ lua compile            ≡ƒôª Compile your skills
+  $ lua test               ≡ƒº¬ Test tools interactively
+  $ lua push               Γÿü∩╕Å Push to server (interactive)
+  $ lua push skill         Γÿü∩╕Å Push skill directly
+  $ lua push persona       Γÿü∩╕Å Push persona directly
+  $ lua deploy             ≡ƒÜÇ Deploy to production
+  $ lua chat               ≡ƒÆ¼ Start interactive chat
+  $ lua env                ΓÜÖ∩╕Å Manage environment variables (interactive)
+  $ lua env staging        ΓÜÖ∩╕Å Manage staging env vars directly
+  $ lua env production     ΓÜÖ∩╕Å Manage production env vars directly
+  $ lua persona            ≡ƒñû Manage agent persona (interactive)
+  $ lua persona staging    ≡ƒñû Manage staging persona directly
+  $ lua persona production ≡ƒñû Manage production persona directly
+  $ lua skills             ΓÜÖ∩╕Å Manage skills (interactive)
+  $ lua skills staging     ΓÜÖ∩╕Å View staging skills directly
+  $ lua skills production  ΓÜÖ∩╕Å Manage production skills directly
+  $ lua features           ≡ƒÄ» Manage agent features
+  $ lua admin              ≡ƒöº Open admin dashboard
+  $ lua evals              ≡ƒôè Open evaluations dashboard
+  $ lua docs               ≡ƒôû Open documentation
+  $ lua completion         ≡ƒÄ» Enable shell autocomplete
+  $ lua marketplace        ≡ƒ¢ì∩╕Å Interact with the Lua Marketplace
+ 
+ ≡ƒîÖ Documentation: https://docs.heylua.ai
+ ≡ƒîÖ Support: https://heylua.ai/support
+

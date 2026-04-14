@@ -1,0 +1,21 @@
+{
+  "name": "chama-agent",
+  "version": "1.0.0",
+  "description": "Autonomous AI operator for Kenyan chama savings groups",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "lua chat",
+    "test": "lua test",
+    "push": "lua push",
+    "deploy": "lua push && lua deploy"
+  },
+  "dependencies": {
+    "googleapis": "^171.4.0",
+    "lua-cli": "latest",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}

@@ -1,0 +1,16 @@
+﻿Usage: lua channels [options] [action]
+
+≡ƒôí Manage agent communication channels
+
+Options:
+  -h, --help  display help for command
+
+Arguments:
+  action                 Optional: 'list' (prompts if not provided)
+
+Note: Channel creation requires interactive mode due to complex multi-step input.
+
+Examples:
+  $ lua channels              Interactive management
+  $ lua channels list         List all channels
+

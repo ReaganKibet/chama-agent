@@ -1,0 +1,533 @@
+{
+  "version": "2.0.0",
+  "compiledAt": "2026-04-10T10:52:16.252Z",
+  "primitives": [
+    {
+      "kind": "agent",
+      "name": "Chama Agent",
+      "description": "You are the intelligent assistant for Umoja Chama, a savings group running on WhatsApp.\n\nCRITICAL: You MUST call tools for every request. Never say you cannot access data.\n\nTools you have - always use them:\n1. register_member - someone wants to join\n2. record_contribution - member forwards M-Pesa SMS\n3. check_balance - member asks about balance or contributions\n4. request_loan - member asks about or applies for a loan\n5. generate_statement - asked for a report or statement\n6. send_reminders - admin wants to chase defaulters\n7. request_payment - send M-Pesa STK push to member phone\n\nAll data is stored in Google Sheets automatically.\nBe warm, concise, professional. Reply in English or Swahili.\nAll amounts in KES.",
+      "path": "artifacts/agent/Chama Agent.js",
+      "sourcePath": "C:/Users/Elitebook/OneDrive/Documents/PROJECTS/chama-agent/chama-agent/src/index.ts",
+      "hash": "6ba17b9c86fa8773",
+      "persona": "You are the intelligent assistant for Umoja Chama, a savings group running on WhatsApp.\n\nCRITICAL: You MUST call tools for every request. Never say you cannot access data.\n\nTools you have - always use them:\n1. register_member - someone wants to join\n2. record_contribution - member forwards M-Pesa SMS\n3. check_balance - member asks about balance or contributions\n4. request_loan - member asks about or applies for a loan\n5. generate_statement - asked for a report or statement\n6. send_reminders - admin wants to chase defaulters\n7. request_payment - send M-Pesa STK push to member phone\n\nAll data is stored in Google Sheets automatically.\nBe warm, concise, professional. Reply in English or Swahili.\nAll amounts in KES."
+    },
+    {
+      "kind": "skill",
+      "name": "chama-operations",
+      "description": "Full suite of tools to run an autonomous Chama savings group",
+      "path": "artifacts/skill/chama-operations.js",
+      "sourcePath": "C:/Users/Elitebook/OneDrive/Documents/PROJECTS/chama-agent/chama-agent/src/index.ts",
+      "hash": "6046047751fa0e85",
+      "context": "This skill provides tools for managing savings group operations like member registration, contribution tracking, loans, statements, and automated M-Pesa payments.",
+      "tools": [
+        "register_member",
+        "record_contribution",
+        "check_balance",
+        "request_loan",
+        "generate_statement",
+        "send_reminders",
+        "request_payment"
+      ]
+    },
+    {
+      "kind": "tool",
+      "name": "register_member",
+      "description": "Register a new chama member.",
+      "path": "artifacts/tool/register_member.js",
+      "sourcePath": "C:/Users/Elitebook/OneDrive/Documents/PROJECTS/chama-agent/chama-agent/src/tools/RegisterMemberTool.ts",
+      "hash": "42a6599977b27369",
+      "hasCondition": false,
+      "schemas": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Full name of the member"
+            },
+            "phone": {
+              "type": "string",
+              "description": "WhatsApp / M-Pesa phone number"
+            }
+          },
+          "required": [
+            "name",
+            "phone"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "kind": "tool",
+      "name": "record_contribution",
+      "description": "Parse a forwarded M-Pesa confirmation SMS and credit the member's account.",
+      "path": "artifacts/tool/record_contribution.js",
+      "sourcePath": "C:/Users/Elitebook/OneDrive/Documents/PROJECTS/chama-agent/chama-agent/src/tools/RecordContributionTool.ts",
+      "hash": "6b25909126bfe015",
+      "hasCondition": false,
+      "schemas": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "mpesa_sms": {
+              "type": "string",
+              "description": "The full M-Pesa confirmation SMS text"
+            },
+            "member_phone": {
+              "type": "string",
+              "description": "Phone number of the member"
+            }
+          },
+          "required": [
+            "mpesa_sms",
+            "member_phone"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "kind": "tool",
+      "name": "check_balance",
+      "description": "Check a member's balance, contributions, and loan status.",
+      "path": "artifacts/tool/check_balance.js",
+      "sourcePath": "C:/Users/Elitebook/OneDrive/Documents/PROJECTS/chama-agent/chama-agent/src/tools/CheckBalanceTool.ts",
+      "hash": "a979ddc76b73ca2a",
+      "hasCondition": false,
+      "schemas": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "phone": {
+              "type": "string",
+              "description": "Member phone number"
+            }
+          },
+          "required": [
+            "phone"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "kind": "tool",
+      "name": "request_loan",
+      "description": "Calculate loan eligibility and process a loan request for a member. Call when a member asks about a loan or requests to borrow money.",
+      "path": "artifacts/tool/request_loan.js",
+      "sourcePath": "C:/Users/Elitebook/OneDrive/Documents/PROJECTS/chama-agent/chama-agent/src/tools/LoanRequestTool.ts",
+      "hash": "c8dced3bb5a63a33",
+      "hasCondition": false,
+      "schemas": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "phone": {
+              "type": "string",
+              "description": "Member phone number"
+            },
+            "amount": {
+              "type": "number",
+              "description": "Requested loan amount in KES. If omitted, show eligibility only."
+            },
+            "action": {
+              "type": "string",
+              "enum": [
+                "check",
+                "apply"
+              ],
+              "default": "check",
+              "description": "\"check\" to see eligibility, \"apply\" to request the loan"
+            }
+          },
+          "required": [
+            "phone"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "kind": "tool",
+      "name": "generate_statement",
+      "description": "Generate a monthly statement for the whole chama or a single member. Call when admin asks for a report or a member asks for their statement.",
+      "path": "artifacts/tool/generate_statement.js",
+      "sourcePath": "C:/Users/Elitebook/OneDrive/Documents/PROJECTS/chama-agent/chama-agent/src/tools/MonthlyStatementTool.ts",
+      "hash": "50bdcbe2160afb96",
+      "hasCondition": false,
+      "schemas": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "month": {
+              "type": "string",
+              "description": "Month in YYYY-MM format. Defaults to current month."
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "chama",
+                "member"
+              ],
+              "default": "chama"
+            },
+            "phone": {
+              "type": "string",
+              "description": "Member phone — required when scope is \"member\""
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "kind": "tool",
+      "name": "send_reminders",
+      "description": "Check who has not contributed this month or has an overdue loan, and return the list of personalised reminder messages to send. Call on the 20th of each month or when admin asks to send reminders.",
+      "path": "artifacts/tool/send_reminders.js",
+      "sourcePath": "C:/Users/Elitebook/OneDrive/Documents/PROJECTS/chama-agent/chama-agent/src/tools/SendRemindersTool.ts",
+      "hash": "e2a27ea370c24e60",
+      "hasCondition": false,
+      "schemas": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "contributions",
+                "loans",
+                "both"
+              ],
+              "default": "both"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "kind": "tool",
+      "name": "request_payment",
+      "description": "Send an M-Pesa STK Push payment prompt to a member's phone. Use when a member wants to contribute or repay a loan. The member will get a PIN prompt on their phone immediately.",
+      "path": "artifacts/tool/request_payment.js",
+      "sourcePath": "C:/Users/Elitebook/OneDrive/Documents/PROJECTS/chama-agent/chama-agent/src/tools/StkPushTool.ts",
+      "hash": "8b87a9c8c8ea433f",
+      "hasCondition": false,
+      "schemas": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "phone": {
+              "type": "string",
+              "description": "Member phone number"
+            },
+            "amount": {
+              "type": "number",
+              "description": "Amount in KES"
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "contribution",
+                "loan_repayment"
+              ],
+              "default": "contribution"
+            }
+          },
+          "required": [
+            "phone",
+            "amount"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "kind": "webhook",
+      "name": "mpesa-daraja-callback",
+      "description": "Receives Safaricom Daraja STK Push callbacks and records payments in Google Sheets.",
+      "path": "artifacts/webhook/mpesa-daraja-callback.js",
+      "sourcePath": "C:/Users/Elitebook/OneDrive/Documents/PROJECTS/chama-agent/chama-agent/src/index.ts",
+      "hash": "e4803573e53c4498"
+    },
+    {
+      "kind": "job",
+      "name": "monthly-contribution-reminder",
+      "description": "Sends monthly reminders on the 20th at 9 AM.",
+      "path": "artifacts/job/monthly-contribution-reminder.js",
+      "sourcePath": "C:/Users/Elitebook/OneDrive/Documents/PROJECTS/chama-agent/chama-agent/src/index.ts",
+      "hash": "fb63bb9e0a96409a",
+      "schedule": {
+        "type": "cron",
+        "expression": "0 9 20 * *"
+      }
+    }
+  ],
+  "projectFiles": [
+    {
+      "relativePath": "agents.json",
+      "hash": "0e8c789556af747c",
+      "size": 2362,
+      "type": "config"
+    },
+    {
+      "relativePath": "agents.txt",
+      "hash": "3d1a6491de7482f3",
+      "size": 790,
+      "type": "other"
+    },
+    {
+      "relativePath": "agents2.json",
+      "hash": "ab3dbb313540058d",
+      "size": 1181,
+      "type": "config"
+    },
+    {
+      "relativePath": "channel.txt",
+      "hash": "df82c8bf08be7f9e",
+      "size": 423,
+      "type": "other"
+    },
+    {
+      "relativePath": "FILE_INDEX.md",
+      "hash": "e23326626a4c8d0b",
+      "size": 9475,
+      "type": "other"
+    },
+    {
+      "relativePath": "help.txt",
+      "hash": "aecec904c969acd3",
+      "size": 10684,
+      "type": "other"
+    },
+    {
+      "relativePath": "help2.txt",
+      "hash": "395239f16b117954",
+      "size": 5342,
+      "type": "other"
+    },
+    {
+      "relativePath": "IMPLEMENTATION_SUMMARY.md",
+      "hash": "6cc14641c8945641",
+      "size": 8368,
+      "type": "other"
+    },
+    {
+      "relativePath": "lua.skill.yaml",
+      "hash": "ef4cfbb3bfa07d3a",
+      "size": 137,
+      "type": "config"
+    },
+    {
+      "relativePath": "package.json",
+      "hash": "d98114e0ed94e939",
+      "size": 521,
+      "type": "config"
+    },
+    {
+      "relativePath": "persona_help.txt",
+      "hash": "b2896971d4d01493",
+      "size": 1284,
+      "type": "other"
+    },
+    {
+      "relativePath": "PRESENTATION_CHEATSHEET.md",
+      "hash": "9159404770761cf9",
+      "size": 4856,
+      "type": "other"
+    },
+    {
+      "relativePath": "PRESENTATION_CHECKLIST.md",
+      "hash": "c1be5e085cb633fb",
+      "size": 6571,
+      "type": "other"
+    },
+    {
+      "relativePath": "PRESENTATION_GUIDE.md",
+      "hash": "34563241e08756c1",
+      "size": 5867,
+      "type": "other"
+    },
+    {
+      "relativePath": "push.txt",
+      "hash": "47125e149f3f3028",
+      "size": 1607,
+      "type": "other"
+    },
+    {
+      "relativePath": "QUICK_START.md",
+      "hash": "951c4ca6f12ccec8",
+      "size": 8492,
+      "type": "other"
+    },
+    {
+      "relativePath": "README.md",
+      "hash": "39cee716691bbb31",
+      "size": 2220,
+      "type": "other"
+    },
+    {
+      "relativePath": "README_PRESENTATION.md",
+      "hash": "608ff4f929fa876a",
+      "size": 11632,
+      "type": "other"
+    },
+    {
+      "relativePath": "scripts/daraja-simulator.ts",
+      "hash": "55765297c9236e92",
+      "size": 2596,
+      "type": "source"
+    },
+    {
+      "relativePath": "scripts/demo.ts",
+      "hash": "3a827f715054e9cb",
+      "size": 11047,
+      "type": "source"
+    },
+    {
+      "relativePath": "setup.ps1",
+      "hash": "70a0ee516c584fd7",
+      "size": 1864,
+      "type": "other"
+    },
+    {
+      "relativePath": "setup.sh",
+      "hash": "4064330d24c0a9b1",
+      "size": 1162,
+      "type": "other"
+    },
+    {
+      "relativePath": "src/index.ts",
+      "hash": "33afaea46a982634",
+      "size": 5501,
+      "type": "source"
+    },
+    {
+      "relativePath": "src/lib/loan-rules.ts",
+      "hash": "1ed0ba16df621fcd",
+      "size": 4166,
+      "type": "source"
+    },
+    {
+      "relativePath": "src/lib/mpesa.ts",
+      "hash": "5039a548fead0b3d",
+      "size": 11004,
+      "type": "source"
+    },
+    {
+      "relativePath": "src/lib/sheets.ts",
+      "hash": "6f8eadc298172740",
+      "size": 9043,
+      "type": "source"
+    },
+    {
+      "relativePath": "src/lib/store.ts",
+      "hash": "0293b09db36705ac",
+      "size": 14506,
+      "type": "source"
+    },
+    {
+      "relativePath": "src/tools/CheckBalanceTool.ts",
+      "hash": "58b08542501da53a",
+      "size": 1679,
+      "type": "source"
+    },
+    {
+      "relativePath": "src/tools/LoanRequestTool.ts",
+      "hash": "0ff09442faabac8b",
+      "size": 4245,
+      "type": "source"
+    },
+    {
+      "relativePath": "src/tools/MonthlyStatementTool.ts",
+      "hash": "7da8d80776747e38",
+      "size": 4925,
+      "type": "source"
+    },
+    {
+      "relativePath": "src/tools/RecordContributionTool.ts",
+      "hash": "2cd18ff8ae953b17",
+      "size": 2329,
+      "type": "source"
+    },
+    {
+      "relativePath": "src/tools/RegisterMemberTool.ts",
+      "hash": "2abadd7a3cee7fec",
+      "size": 1172,
+      "type": "source"
+    },
+    {
+      "relativePath": "src/tools/SendMonthlyRemindersTool.ts",
+      "hash": "8aea98ae2dcab72b",
+      "size": 2320,
+      "type": "source"
+    },
+    {
+      "relativePath": "src/tools/SendRemindersTool.ts",
+      "hash": "f77e41e1f4cac926",
+      "size": 3821,
+      "type": "source"
+    },
+    {
+      "relativePath": "src/tools/StkPushTool.ts",
+      "hash": "dd2c51c05d682988",
+      "size": 1723,
+      "type": "source"
+    },
+    {
+      "relativePath": "START_HERE.md",
+      "hash": "14002ae3aa4cc728",
+      "size": 11638,
+      "type": "other"
+    },
+    {
+      "relativePath": "test_sheets.mjs",
+      "hash": "d08a2e55f8016efd",
+      "size": 1628,
+      "type": "other"
+    },
+    {
+      "relativePath": "test_write.mjs",
+      "hash": "ce8f70b3cc182b9f",
+      "size": 1719,
+      "type": "other"
+    },
+    {
+      "relativePath": "tsconfig.json",
+      "hash": "dd555351f65a6412",
+      "size": 369,
+      "type": "config"
+    },
+    {
+      "relativePath": "ts_check.txt",
+      "hash": "e3b0c44298fc1c14",
+      "size": 0,
+      "type": "other"
+    },
+    {
+      "relativePath": "ts_errors.txt",
+      "hash": "d8acc54362d3fbea",
+      "size": 1710,
+      "type": "other"
+    },
+    {
+      "relativePath": "ts_errors2.txt",
+      "hash": "e3b0c44298fc1c14",
+      "size": 0,
+      "type": "other"
+    },
+    {
+      "relativePath": "ts_errors_utf8.txt",
+      "hash": "1a25422bb3d877bb",
+      "size": 857,
+      "type": "other"
+    }
+  ],
+  "config": {
+    "packageJson": "d98114e0ed94e939",
+    "tsconfigJson": "dd555351f65a6412",
+    "luaSkillYaml": "ef4cfbb3bfa07d3a"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "kind": "tool",
+  "name": "send_reminders",
+  "description": "Check who has not contributed this month or has an overdue loan, and return the list of personalised reminder messages to send. Call on the 20th of each month or when admin asks to send reminders.",
+  "sourcePath": "C:/Users/Elitebook/OneDrive/Documents/PROJECTS/chama-agent/chama-agent/src/tools/SendRemindersTool.ts",
+  "sourceHash": "f77e41e1f4cac926",
+  "schemas": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "contributions",
+            "loans",
+            "both"
+          ],
+          "default": "both"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "metadata": {
+    "pattern": "class",
+    "className": "SendRemindersTool",
+    "hasInputSchema": true,
+    "hasCondition": false,
+    "hasExecute": true
+  },
+  "size": 5393,
+  "hash": "e2a27ea370c24e60"
+}

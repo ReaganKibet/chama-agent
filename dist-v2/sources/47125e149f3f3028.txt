@@ -1,0 +1,70 @@
+﻿
+[K≡ƒÜÇ Push All - Pushing all components to server...
+
+[K≡ƒÜÇ Auto-deploy to production is ENABLED
+
+
+[K≡ƒôª Compiling project...
+[K≡ƒö¿ Compiling...
+[K≡ƒöä Syncing YAML with manifest...Γ£à YAML synced with manifest
+
+[K≡ƒöä Syncing with server...Γ£à Server webhooks and YAML are fully in sync
+Γ£à Server preprocessors and YAML are fully in sync
+
+[KΓ£à Compiled 10 primitives (1 agent, 1 skill, 6 tools, 1 webhook, 1 job) in 4483ms
+
+[K
+≡ƒôª Pushing 1 skill(s)...
+[K  ≡ƒô¥ chama-operations: 1.0.0 ΓåÆ 1.0.1
+
+[K
+≡ƒ¬¥ Pushing 1 webhook(s)...
+[K  ≡ƒô¥ mpesa-daraja-callback: 1.0.1 ΓåÆ 1.0.2
+
+[K
+ΓÅ░ Pushing 1 job(s)...
+[K  ≡ƒô¥ monthly-contribution-reminder: 1.0.0 ΓåÆ 1.0.1
+
+[K
+≡ƒîÖ Pushing persona...
+[K  Γ£à Persona version 4 created
+
+[K
+≡ƒñû Pushing model configuration...
+[K  Γ£à Model configuration cleared
+
+[K
+ΓÅ▒  Pushing batching configuration...
+[K  Γ£à Batching config cleared (using platform defaults)
+
+[K  ≡ƒÜÇ Persona v4 deployed
+
+[K
+≡ƒÆ╛ Pushing source backup...
+[KΓ£à Authenticated
+[KProject hash: 577aa24e5aae...
+
+[KChecking server for existing backup...
+[KChecking which files need upload...
+[KFiles: 16 total, 14 already stored, 2 to upload
+
+[KUploading 2 new files to storage...
+[KUploaded 2/2 files...
+[KSaving backup manifest...
+[KBackup pushed successfully!
+  Files: 16
+  New uploads: 2
+  Deduplicated: 14
+  Hash: 577aa24e5aae...
+
+[K
+Γ£à Push All Complete!
+
+≡ƒîÖ Persona:
+   ΓÇó Version 4 created
+≡ƒÆ╛ Backup:
+   ΓÇó Source files pushed
+
+[K
+≡ƒÜÇ All components deployed to production!
+

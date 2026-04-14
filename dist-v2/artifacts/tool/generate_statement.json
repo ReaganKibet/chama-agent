@@ -1,0 +1,40 @@
+{
+  "kind": "tool",
+  "name": "generate_statement",
+  "description": "Generate a monthly statement for the whole chama or a single member. Call when admin asks for a report or a member asks for their statement.",
+  "sourcePath": "C:/Users/Elitebook/OneDrive/Documents/PROJECTS/chama-agent/chama-agent/src/tools/MonthlyStatementTool.ts",
+  "sourceHash": "7da8d80776747e38",
+  "schemas": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "month": {
+          "type": "string",
+          "description": "Month in YYYY-MM format. Defaults to current month."
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "chama",
+            "member"
+          ],
+          "default": "chama"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Member phone — required when scope is \"member\""
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "metadata": {
+    "pattern": "class",
+    "className": "MonthlyStatementTool",
+    "hasInputSchema": true,
+    "hasCondition": false,
+    "hasExecute": true
+  },
+  "size": 6233,
+  "hash": "50bdcbe2160afb96"
+}

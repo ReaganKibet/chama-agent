@@ -1,0 +1,26 @@
+﻿Usage: lua persona [options] [env] [action]
+
+≡ƒñû Manage agent persona
+
+Options:
+  --persona-version <version>  Version number or 'latest' for deploy
+  --force                      Skip confirmation prompt
+  -h, --help                   display help for command
+
+Arguments:
+  env                      Optional: 'sandbox', 'staging', or 'production' (prompts if not provided)
+  action                   Optional (production only): 'view', 'versions', 'deploy'
+
+Options:
+  --persona-version <ver>  Version number or 'latest' for deploy action
+  --force                  Skip confirmation prompt
+
+Examples:
+  $ lua persona                                                 Interactive selection
+  $ lua persona sandbox                                         Manage sandbox persona interactively
+  $ lua persona production                                      Manage production persona interactively
+  $ lua persona production view                                 View current deployed persona
+  $ lua persona production versions                             List all persona versions
+  $ lua persona production deploy --persona-version 5           Deploy version 5
+  $ lua persona production deploy --persona-version latest --force Deploy latest without prompt
+

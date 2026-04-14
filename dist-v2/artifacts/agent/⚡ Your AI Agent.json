@@ -1,0 +1,14 @@
+{
+  "kind": "agent",
+  "name": "⚡ Your AI Agent",
+  "description": "Placeholder persona",
+  "sourcePath": "C:/Users/Elitebook/OneDrive/Documents/PROJECTS/chama-agent/chama-agent/src/index.ts",
+  "sourceHash": "591a5c80ae1f088d",
+  "metadata": {
+    "pattern": "class",
+    "persona": "Placeholder persona",
+    "hasModelResolver": false
+  },
+  "size": 13702,
+  "hash": "d832405c7566a6a5"
+}

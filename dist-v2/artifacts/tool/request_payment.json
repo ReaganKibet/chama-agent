@@ -1,0 +1,44 @@
+{
+  "kind": "tool",
+  "name": "request_payment",
+  "description": "Send an M-Pesa STK Push payment prompt to a member's phone. Use when a member wants to contribute or repay a loan. The member will get a PIN prompt on their phone immediately.",
+  "sourcePath": "C:/Users/Elitebook/OneDrive/Documents/PROJECTS/chama-agent/chama-agent/src/tools/StkPushTool.ts",
+  "sourceHash": "dd2c51c05d682988",
+  "schemas": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "phone": {
+          "type": "string",
+          "description": "Member phone number"
+        },
+        "amount": {
+          "type": "number",
+          "description": "Amount in KES"
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "contribution",
+            "loan_repayment"
+          ],
+          "default": "contribution"
+        }
+      },
+      "required": [
+        "phone",
+        "amount"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "metadata": {
+    "pattern": "class",
+    "className": "StkPushTool",
+    "hasInputSchema": true,
+    "hasCondition": false,
+    "hasExecute": true
+  },
+  "size": 9013,
+  "hash": "8b87a9c8c8ea433f"
+}

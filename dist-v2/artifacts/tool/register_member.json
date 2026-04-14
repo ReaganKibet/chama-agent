@@ -1,0 +1,36 @@
+{
+  "kind": "tool",
+  "name": "register_member",
+  "description": "Register a new chama member.",
+  "sourcePath": "C:/Users/Elitebook/OneDrive/Documents/PROJECTS/chama-agent/chama-agent/src/tools/RegisterMemberTool.ts",
+  "sourceHash": "2abadd7a3cee7fec",
+  "schemas": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Full name of the member"
+        },
+        "phone": {
+          "type": "string",
+          "description": "WhatsApp / M-Pesa phone number"
+        }
+      },
+      "required": [
+        "name",
+        "phone"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "metadata": {
+    "pattern": "class",
+    "className": "RegisterMemberTool",
+    "hasInputSchema": true,
+    "hasCondition": false,
+    "hasExecute": true
+  },
+  "size": 4963,
+  "hash": "42a6599977b27369"
+}
